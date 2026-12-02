@@ -6,8 +6,8 @@ var program = File.ReadAllText("./input.txt").ToCharArray();
 // P1
 Console.WriteLine(Travel(program));
 // P2
-var ordered = program.OrderBy(c => Array.IndexOf(['r', 'v', 'b', 'g', 'y', 'o'], c)).ToArray();
-Console.WriteLine(Travel(ordered));
+char[] rearranged = [waypoints[0], ..waypoints[1..].Reverse()];
+Console.WriteLine(Travel([.. program.OrderBy(c => Array.IndexOf(rearranged, c))]));
 
 return;
 
@@ -17,13 +17,10 @@ int Travel(char[] instructions)
     var currentPosition = 0;
     foreach (var t in instructions)
     {
-        var target = waypoints.IndexOf(t);
-        if (currentPosition >= target)
-            traveledDistance += waypoints.Length - (currentPosition - target);
-        else
-            traveledDistance += Math.Abs(currentPosition - target);
-
-        currentPosition = target;
+        var nextPosition = waypoints.IndexOf(t);
+        var target = nextPosition - currentPosition;
+        traveledDistance += (target + waypoints.Length - 1) % waypoints.Length + 1;
+        currentPosition = nextPosition;
     }
 
 
